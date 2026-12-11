@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LostLink AI — Smart Lost & Found</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#233653;--text:#eaf3ff;--muted:#8fa5c2;--cyan:#36d7f5;--blue:#5685ff;--green:#36d399;--red:#ff647c;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#14294a 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#0b1322;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#06101d;font-weight:900}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;margin-top:3px}.nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:#9eb1cc;text-align:left;padding:12px 13px;border-radius:10px}.nav button.active,.nav button:hover{background:#172942;color:#fff}.nav button span{display:inline-block;width:25px}.side-note{margin-top:auto;padding:14px;background:#111f34;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:12px;line-height:1.6}.main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.top h1{font-size:26px;margin:5px 0}.sub{color:var(--muted);margin:0}.status{border:1px solid #225b61;background:#0d292f;color:#78f0dc;padding:9px 13px;border-radius:99px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#122139,#0e192a);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 30px #0002}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:30px;font-weight:800;margin:10px 0 4px}.metric-foot{font-size:11px;color:var(--cyan)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 13px}.section-head h2{font-size:17px;margin:0}.btn{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(120deg,#2777ee,#635bfa);color:white;font-weight:700}.btn.secondary{background:#172942;border:1px solid var(--line);color:#d9e9ff}.btn.danger{background:#44202c;color:#ffb5c1;border:1px solid #713448}.activity{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.feed-item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid #20314a}.feed-item:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--cyan);box-shadow:0 0 12px currentColor}.feed-item p{margin:0 0 4px}.feed-item small{color:var(--muted)}.tag{font-size:10px;border-radius:99px;padding:4px 8px;background:#16344a;color:#80eaff}.tag.green{background:#12392f;color:#75edbf}.tag.red{background:#401e2a;color:#ff9dad}.tag.purple{background:#2c2450;color:#c7b6ff}.panel{background:#0f1a2b;border:1px solid var(--line);border-radius:16px;padding:18px}.empty{color:var(--muted);text-align:center;padding:28px 10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#a9bdd7}.field input,.field select,.field textarea,.search{width:100%;background:#091322;border:1px solid #2a3d59;border-radius:9px;color:var(--text);padding:11px;outline:none}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--cyan)}.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.toolbar .search{max-width:300px}.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.item-card h3{margin:8px 0}.item-card p{color:var(--muted);font-size:13px;line-height:1.5}.item-meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.match{border:1px solid #24566b;background:#0c2634;border-radius:12px;padding:13px;margin-top:10px}.match strong{color:#7ceaff}.hidden{display:none!important}.notice{padding:12px 14px;border:1px solid #28556a;background:#0d2534;border-radius:11px;color:#bcefff;font-size:13px;margin-bottom:15px}.footer{color:#6f86a4;font-size:11px;margin-top:25px;text-align:center}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:13px 15px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.side-note{display:none}.main{padding:19px}.grid{grid-template-columns:repeat(2,1fr)}.items{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.top{align-items:flex-start}.top h1{font-size:21px}.status{font-size:10px}.activity{grid-template-columns:1fr}.items{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.main{padding:15px}.metric{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">LL</div><div>LostLink AI<small>SMART RECOVERY NETWORK</small></div></div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span>◫</span>Overview</button>
+    <button data-page="lost"><span>⌕</span>Lost Items</button>
+    <button data-page="found"><span>◇</span>Found Items</button>
+    <button data-page="matching"><span>✧</span>AI Matching</button>
+    <button data-page="reports"><span>▤</span>My Reports</button>
+  </nav>
+  <div class="side-note"><b style="color:#dcecff">SYSTEM STATUS</b><br>● Demo monitoring active<br><br>Reports are stored in this browser on this device. Connect a shared database before using across multiple devices.</div>
+</aside>
+<main class="main">
+  <header class="top"><div><div class="eyebrow">AI-POWERED RECOVERY PLATFORM</div><h1 id="pageTitle">Monitoring Overview</h1><p class="sub" id="pageSub">Track lost and found reports in one place.</p></div><div class="status">● SYSTEM ONLINE</div></header>
+  <section id="overviewPage">
+    <div class="grid">
+      <div class="card"><div class="metric-label">Total Lost Items</div><div class="metric" id="lostCount">0</div><div class="metric-foot">↗ Reports submitted</div></div>
+      <div class="card"><div class="metric-label">Total Found Items</div><div class="metric" id="foundCount">0</div><div class="metric-foot">↗ Items reported found</div></div>
+      <div class="card"><div class="metric-label">Potential Matches</div><div class="metric" id="matchCount">0</div><div class="metric-foot">✧ Smart comparison</div></div>
+      <div class="card"><div class="metric-label">Open Reports</div><div class="metric" id="openCount">0</div><div class="metric-foot">● Awaiting recovery</div></div>
+    </div>
+    <div class="section-head"><h2>Live Activity Monitor</h2><button class="btn" onclick="showPage('lost')">＋ Report an item</button></div>
+    <div class="activity">
+      <div class="panel"><h2 style="font-size:15px;margin:0 0 8px">Recent activity</h2><div id="activityFeed"></div></div>
+      <div class="panel"><h2 style="font-size:15px;margin:0 0 8px">AI match radar</h2><p class="sub" style="font-size:12px">Potential matches based on names, categories and descriptions.</p><div id="radar"></div></div>
+    </div>
+  </section>
+  <section id="formPage" class="hidden">
+    <div class="notice">Add accurate details so the matching system can compare reports. Avoid posting sensitive personal information.</div>
+    <div class="panel"><form id="itemForm"><div class="form-grid">
+      <div class="field"><label>Report type</label><select id="type"><option value="lost">Lost item</option><option value="found">Found item</option></select></div>
+      <div class="field"><label>Item name *</label><input id="name" required placeholder="e.g. Blue water bottle"></div>
+      <div class="field"><label>Category</label><select id="category"><option>Electronics</option><option>Books & Stationery</option><option>Bags</option><option>Clothing</option><option>Keys & Accessories</option><option>Other</option></select></div>
+      <div class="field"><label>Date</label><input id="date" type="date"></div>
+      <div class="field"><label>Location *</label><input id="location" required placeholder="e.g. College library"></div>
+      <div class="field"><label>Contact (optional)</label><input id="contact" placeholder="Email or safe contact method"></div>
+      <div class="field full"><label>Description</label><textarea id="description" placeholder="Color, brand, identifying details..."></textarea></div>
+    </div><div class="actions"><button class="btn" type="submit">Save report</button><button class="btn secondary" type="reset">Clear</button></div></form></div>
+  </section>
+  <section id="listPage" class="hidden">
+    <div class="section-head"><h2 id="listTitle">Items</h2><div class="toolbar"><input class="search" id="search" placeholder="Search items..."><button class="btn" onclick="showPage('lost')">＋ Add report</button></div></div>
+    <div class="items" id="itemList"></div>
+  </section>
+  <section id="matchingPage" class="hidden">
+    <div class="notice">This demo uses a local smart-matching algorithm. Match percentages are suggestions, not proof of ownership.</div>
+    <div class="panel"><h2 style="font-size:16px;margin-top:0">Potential item matches</h2><div id="matches"></div></div>
+  </section>
+  <section id="reportsPage" class="hidden">
+    <div class="section-head"><h2>Your submitted reports</h2><button class="btn secondary" onclick="exportData()">Export JSON</button></div><div class="items" id="myReports"></div>
+  </section>
+  <div class="footer">LOSTLINK AI · DEMO BUILD · Keep personal contact details private</div>
+</main>
+</div>
+<script>
+const seed=[
+{id:1,type:'lost',name:'Black wireless headphones',category:'Electronics',location:'Central Library',date:'2025-02-12',description:'Black over-ear headphones in a soft case.',contact:'',created:Date.now()-7200000},
+{id:2,type:'found',name:'Wireless headphones',category:'Electronics',location:'Library reading area',date:'2025-02-12',description:'Found black headphones near the study tables.',contact:'',created:Date.now()-3600000},
+{id:3,type:'lost',name:'Blue notebook',category:'Books & Stationery',location:'Room 204',date:'2025-02-11',description:'A5 blue notebook with a plain cover.',contact:'',created:Date.now()-1800000}
+];
+let items=JSON.parse(localStorage.getItem('lostlink-items')||'null')||seed;
+function save(){localStorage.setItem('lostlink-items',JSON.stringify(items));render()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function matches(){let out=[];let lost=items.filter(x=>x.type==='lost'),found=items.filter(x=>x.type==='found');for(let a of lost)for(let b of found){let words=(a.name+' '+a.description).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);let other=(b.name+' '+b.description).toLowerCase();let common=[...new Set(words)].filter(w=>other.includes(w)).length;let score=Math.min(98,Math.round((common/Math.max(3,new Set(words).size))*75)+(a.category===b.category?15:0)+(a.location.toLowerCase().split(' ')[0]===b.location.toLowerCase().split(' ')[0]?8:0));if(score>=25)out.push({a,b,score})}return out.sort((x,y)=>y.score-x.score)}
+function itemCard(x){return `<article class="card item-card"><span class="tag ${x.type==='lost'?'red':'green'}">${x.type.toUpperCase()}</span><h3>${esc(x.name)}</h3><div class="item-meta"><span class="tag">${esc(x.category)}</span><span class="tag purple">${esc(x.date||'Date not set')}</span></div><p>${esc(x.description||'No description provided.')}</p><p>⌖ ${esc(x.location)}</p><div class="actions"><button class="btn secondary" onclick="deleteItem(${x.id})">Delete report</button></div></article>`}
+function render(){let lost=items.filter(x=>x.type==='lost'),found=items.filter(x=>x.type==='found'),m=matches();document.getElementById('lostCount').textContent=lost.length;document.getElementById('foundCount').textContent=found.length;document.getElementById('matchCount').textContent=m.length;document.getElementById('openCount').textContent=items.length;
+document.getElementById('activityFeed').innerHTML=[...items].sort((a,b)=>b.created-a.created).slice(0,5).map(x=>`<div class="feed-item"><i class="dot"></i><div><p><b>${esc(x.name)}</b> <span class="tag ${x.type==='lost'?'red':'green'}">${x.type}</span></p><small>${esc(x.location)} · ${new Date(x.created).toLocaleString()}</small></div></div>`).join('')||'<div class="empty">No reports yet.</div>';
+document.getElementById('radar').innerHTML=m.slice(0,3).map(x=>`<div class="match"><strong>${x.score}% possible match</strong><p style="font-size:12px;margin:6px 0;color:#c3d6ec">${esc(x.a.name)} ↔ ${esc(x.b.name)}</p><small style="color:#8fa5c2">${esc(x.a.location)} / ${esc(x.b.location)}</small></div>`).join('')||'<div class="empty">No potential matches yet.</div>';
+let listType=window.currentList||'lost';let filtered=items.filter(x=>x.type===listType);let q=(document.getElementById('search')?.value||'').toLowerCase();document.getElementById('itemList').innerHTML=filtered.filter(x=>(x.name+' '+x.category+' '+x.location).toLowerCase().includes(q)).map(itemCard).join('')||'<div class="empty">No items found.</div>';
+document.getElementById('matches').innerHTML=m.map(x=>`<div class="match"><strong>${x.score}% potential match</strong><div class="items" style="margin-top:10px;grid-template-columns:1fr 1fr"><div><span class="tag red">LOST</span><h3>${esc(x.a.name)}</h3><p>${esc(x.a.description)}</p><small>${esc(x.a.location)}</small></div><div><span class="tag green">FOUND</span><h3>${esc(x.b.name)}</h3><p>${esc(x.b.description)}</p><small>${esc(x.b.location)}</small></div></div></div>`).join('')||'<div class="empty">Add both lost and found reports to see potential matches.</div>';
+document.getElementById('myReports').innerHTML=items.map(itemCard).join('')||'<div class="empty">No reports submitted.</div>'}
+function showPage(p){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let titles={overview:['Monitoring Overview','Track lost and found reports in one place.'],lost:['Report / Browse Lost Items','Keep track of items reported missing.'],found:['Report / Browse Found Items','Help return found belongings.'],matching:['AI Matching Radar','Review possible matches between reports.'],reports:['My Reports','Manage reports saved in this browser.']};document.getElementById('pageTitle').textContent=titles[p][0];document.getElementById('pageSub').textContent=titles[p][1];if(p==='overview')document.getElementById('overviewPage').classList.remove('hidden');if(p==='lost'||p==='found'){window.currentList=p;document.getElementById('formPage').classList.remove('hidden');document.getElementById('listPage').classList.remove('hidden');document.getElementById('type').value=p;document.getElementById('listTitle').textContent=p==='lost'?'Lost items':'Found items';}if(p==='matching')document.getElementById('matchingPage').classList.remove('hidden');if(p==='reports')document.getElementById('reportsPage').classList.remove('hidden');render()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('itemForm').addEventListener('submit',e=>{e.preventDefault();items.unshift({id:Date.now(),type:document.getElementById('type').value,name:document.getElementById('name').value.trim(),category:document.getElementById('category').value,date:document.getElementById('date').value,location:document.getElementById('location').value.trim(),contact:document.getElementById('contact').value.trim(),description:document.getElementById('description').value.trim(),created:Date.now()});save();e.target.reset();alert('Report saved on this device.');});
+document.getElementById('search').addEventListener('input',render);
+function deleteItem(id){if(confirm('Delete this report?')){items=items.filter(x=>x.id!==id);save()}}
+function exportData(){let blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lostlink-reports.json';a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
